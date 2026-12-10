@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221000-9306-StephanHarmonicMeanNumeratorClosedForm",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $m$,\n$$\na(3m)=\\frac{3}{2}\\,8^m,\\qquad a(3m+1)=3\\cdot 8^m,\\qquad a(3m+2)=2\\cdot 8^m.\n$$",
+          "title": "Stephan’s closed form for the harmonic-mean numerator sequence",
+          "value": "The three formulas determine every term from the third onward by its index modulo three. Together with the initial terms they give an explicit description of the entire sequence."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $m$，都有\n$$\na(3m)=\\frac{3}{2}\\,8^m,\\qquad a(3m+1)=3\\cdot 8^m,\\qquad a(3m+2)=2\\cdot 8^m.\n$$",
+          "title": "Stephan 关于调和平均数分子数列闭式的猜想",
+          "value": "三个公式按下标模三的余数给出第三项起的每一项。结合两个初值，即得到整个数列的显式表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ralf Stephan"
+        ],
+        "locator": "OEIS A107928, FORMULA, December 1, 2010 conjecture by Ralf Stephan, three residue-class formulas.",
+        "path": "README.md",
+        "prior_credit": "Zak Seidov contributed the sequence. Ralf Stephan proposed the closed form. The Trureturing blueprint The Closed Form of the Harmonic-Mean-Numerator Recurrence records a Lean proof by induction on blocks of three.",
+        "revision": "8f73206d9b3635c4ccf69d43a51a401834c6487d",
+        "sha256": "58ae3770f4a3c460259df2225368bf6c06aec466cd10a96ccfcc963132ba6df4"
+      },
+      "state": "preparing",
+      "target_digest": "82be7dd4ea786ca3905ede15623f845662e52eb0e9475dccb5cd354ab7acb99b"
+    }
+  }
 }
