@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(a(n))_{n\\ge 1}$ be the sequence of natural numbers with $a(1)=2$, $a(2)=3$",
+      "id": "sequence-and-seeds",
+      "lean_fragment": "  ∀ a : ℕ → ℕ,\n    a 1 = 2 →\n    a 2 = 3 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $(a(n))_{n\\ge 1}$ be the sequence of natural numbers with $a(1)=2$, $a(2)=3$, and, for each $n\\ge 3$,\n$$\na(n)=\\operatorname{num}\\!\\left(\\frac{2a(n-1)a(n-2)}{a(n-2)+a(n-1)}\\right).\n$$\nHere $\\operatorname{num}(q)$ is the numerator of the rational number $q$ written in lowest terms with positive denominator.",
+      "id": "reduced-numerator-recurrence",
+      "lean_fragment": "    (∀ n : ℕ, a (n + 3) =\n      ((2 * (a (n + 2) : ℚ) * (a (n + 1) : ℚ)) /\n        ((a (n + 1) : ℚ) + (a (n + 2) : ℚ))).num.toNat) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $m$,\n$$\na(3m)=\\frac{3}{2}\\,8^m,\\qquad a(3m+1)=3\\cdot 8^m,\\qquad a(3m+2)=2\\cdot 8^m.\n$$",
+      "id": "residue-zero",
+      "lean_fragment": "    ∀ m : ℕ, 1 ≤ m →\n      a (3 * m) = 12 * 8 ^ (m - 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(3m+1)=3\\cdot 8^m",
+      "id": "residue-one",
+      "lean_fragment": "      a (3 * m + 1) = 3 * 8 ^ m ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(3m+2)=2\\cdot 8^m",
+      "id": "residue-two",
+      "lean_fragment": "      a (3 * m + 2) = 2 * 8 ^ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8f73206d9b3635c4ccf69d43a51a401834c6487d",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes all three formulas for positive block indices. Together with the two initial terms, these formulas determine every term. The fixed Trureturing theorem establishes the closed form by induction on blocks of three, and equality at positive indices transfers that result to any sequence satisfying the stated recurrence.",
+      "credit": "Zak Seidov contributed the sequence to OEIS in 2005. Ralf Stephan proposed the three closed-form formulas on December 1, 2010. Trureturing records the later Lean proof in Theorem 1.2 of The Closed Form of the Harmonic-Mean-Numerator Recurrence.",
+      "motivation": "Taking the reduced numerator of a harmonic mean at each step defines a sequence recursively. The conjecture asks whether a term can instead be read directly from its index and its remainder upon division by three.",
+      "statement": "Prove that for every positive integer $m$,\n$$\na(3m)=\\frac{3}{2}\\,8^m,\\qquad a(3m+1)=3\\cdot 8^m,\\qquad a(3m+2)=2\\cdot 8^m.\n$$",
+      "title": "Stephan’s closed form for the harmonic-mean numerator sequence"
+    },
+    "zh": {
+      "contribution": "冻结命题涵盖每个正整数分块下标的三条闭式。结合两个初值，可确定整个数列。Trureturing 的固定声明通过三项分块归纳得到闭式。满足同一递推的数列在正下标处逐项相等，因此结论适用于所有满足题设的数列。",
+      "credit": "Zak Seidov 于二〇〇五年向 OEIS 提交数列。Ralf Stephan 于二〇一〇年十二月一日提出三个余数类的闭式。Trureturing 在《调和平均数分子递推的闭式》定理 1.2 中登记了后续 Lean 证明。",
+      "motivation": "该数列每一步都取前两项的调和平均数的既约分子。猜想询问能否由下标及其除以三的余数直接确定数值。",
+      "statement": "证明对每个正整数 $m$，都有\n$$\na(3m)=\\frac{3}{2}\\,8^m,\\qquad a(3m+1)=3\\cdot 8^m,\\qquad a(3m+2)=2\\cdot 8^m.\n$$",
+      "title": "Stephan 关于调和平均数分子数列闭式的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-221000-9306-StephanHarmonicMeanNumeratorClosedForm",
+  "review_scope": {
+    "boundary_cases": "The recurrence starts at index three and the closed form starts at block one, giving twelve, twenty-four and sixteen. The seed terms have indices one and two. The value at index zero is immaterial.",
+    "correspondence": {
+      "conclusion": "The term at three times the block index is three halves times the corresponding power of eight. The following two terms have coefficients three and two on that same power, respectively.",
+      "correspondence": "Lean shifts the recurrence index by three and expresses the first closed form as twelve times eight to the previous exponent. It retains both other equalities verbatim in mathematical content and conjoins all three under the same bound.",
+      "definitions": "The sequence of natural numbers starts at one. Each later term is the numerator of the rational harmonic mean of the previous two terms after reduction with positive denominator.",
+      "hypotheses": "The first two values are two and three, respectively. The recurrence holds at every index from three onward. The block index is positive.",
+      "reviewer": "site-review-dG5VMLxnd9XMYrlXilBTnHypfZ7HLE0kFiVVIrVOY7w",
+      "scope": "The frozen proposition is the independently stated three-residue closed form. The preceding generating-function formula is a separate assertion and gives a different fifth coefficient from the recurrence.",
+      "source_statement": "OEIS A107928, FORMULA, December 1, 2010, gives one closed-form equality for each of the three index classes modulo three, all for positive block indices."
+    },
+    "dependencies": "The target uses Mathlib rational arithmetic and natural numbers. The prospective proof imports the fixed Trureturing theorem and transfers it to any sequence satisfying the recurrence by equality at positive indices.",
+    "domains": "The sequence values and indices are natural numbers. The quotient is taken over the rationals and its positive integer numerator becomes a natural number.",
+    "nonvacuity": "The fixed upstream recursive sequence exists and satisfies the seed and recurrence hypotheses. Positivity propagates from the seeds and ensures that division and the numerator conversion preserve the source meaning.",
+    "preparer": "site-publication-8f73206d9b3635c4ccf69d43a51a401834c6487d",
+    "reviewer": "site-review-dG5VMLxnd9XMYrlXilBTnHypfZ7HLE0kFiVVIrVOY7w",
+    "source_sha256": "58ae3770f4a3c460259df2225368bf6c06aec466cd10a96ccfcc963132ba6df4",
+    "target_digest": "82be7dd4ea786ca3905ede15623f845662e52eb0e9475dccb5cd354ab7acb99b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ralf Stephan"
+    ],
+    "locator": "OEIS A107928, FORMULA, December 1, 2010 conjecture by Ralf Stephan, three residue-class formulas.",
+    "path": "README.md",
+    "prior_credit": "Zak Seidov contributed the sequence. Ralf Stephan proposed the closed form. The Trureturing blueprint The Closed Form of the Harmonic-Mean-Numerator Recurrence records a Lean proof by induction on blocks of three.",
+    "revision": "8f73206d9b3635c4ccf69d43a51a401834c6487d",
+    "sha256": "58ae3770f4a3c460259df2225368bf6c06aec466cd10a96ccfcc963132ba6df4"
+  },
+  "source_digest": "58ae3770f4a3c460259df2225368bf6c06aec466cd10a96ccfcc963132ba6df4",
+  "sources": {
+    "README.md": {
+      "sha256": "58ae3770f4a3c460259df2225368bf6c06aec466cd10a96ccfcc963132ba6df4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a : ℕ → ℕ,\n    a 1 = 2 →\n    a 2 = 3 →\n    (∀ n : ℕ, a (n + 3) =\n      ((2 * (a (n + 2) : ℚ) * (a (n + 1) : ℚ)) /\n        ((a (n + 1) : ℚ) + (a (n + 2) : ℚ))).num.toNat) →\n    ∀ m : ℕ, 1 ≤ m →\n      a (3 * m) = 12 * 8 ^ (m - 1) ∧\n      a (3 * m + 1) = 3 * 8 ^ m ∧\n      a (3 * m + 2) = 2 * 8 ^ m\n",
+    "state": "preparing",
+    "target_digest": "82be7dd4ea786ca3905ede15623f845662e52eb0e9475dccb5cd354ab7acb99b"
+  },
+  "target_id": "proposition"
+}

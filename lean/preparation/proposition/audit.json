@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first two terms are supplied by the hypotheses. Index zero is outside the manuscript domain and is unconstrained in the Lean function.",
+      "clause": "sequence-and-seeds",
+      "conclusion": "These values determine the starting pair for the recurrence. The three closed-form equalities then cover the terms from index three onward.",
+      "definitions": "The manuscript starts indexing at one. Lean uses a total function on the natural numbers, and the recurrence and all three conclusions only read positive indices.",
+      "dependencies": "The source definition and Lean antecedents agree at the two starting indices from the FORMULA section. Uniqueness on positive indices uses the recurrence.",
+      "hypotheses": "The first two implications are exactly the required seed values, two at index one and three at index two. The recurrence is the following antecedent.",
+      "nonvacuity": "The full antecedent is satisfiable by the fixed recursive sequence with these seeds. Its arbitrary choice at index zero is irrelevant.",
+      "quantifiers": "Lean ranges over every natural-valued sequence and applies the two seed requirements to that sequence. The source-defined sequence is unique on positive indices.",
+      "scope_and_credit": "Zak Seidov supplied the sequence in 2005. The initial values belong to that definition, which Stephan used for the 2010 closed-form conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first recurrence instance is at source index three and uses indices two and one. The source starts at index one and the sum of the preceding positive terms is positive.",
+      "clause": "reduced-numerator-recurrence",
+      "conclusion": "The next term is the reduced numerator of twice the product of the preceding terms divided by their sum. The two predecessor arguments occur in opposite order in some subexpressions, with the same product and sum by commutativity.",
+      "definitions": "Lean forms the quotient in the rationals. Rat.num is the reduced numerator with positive denominator, and conversion to a natural number preserves its positive value.",
+      "dependencies": "The recurrence uses rational casts, rational division, the canonical rational numerator and integer-to-natural conversion from Mathlib. Positivity follows from the recurrence and seeds.",
+      "hypotheses": "The previous terms are positive, beginning with the two positive seeds. A harmonic mean of two positive rationals has positive numerator and nonzero denominator, so this property propagates.",
+      "nonvacuity": "Applying this rule to the seeds gives the first rational harmonic mean twelve fifths and its positive reduced numerator twelve. The canonical recursive sequence witnesses all instances.",
+      "quantifiers": "The initial shift maps every natural Lean index n to the source index n plus three, ranging over exactly the recurrence indices starting at three.",
+      "scope_and_credit": "The FORMULA entry gives this defining recurrence for Seidov’s sequence. It supplies the hypotheses of Stephan’s closed form and of the fixed proof transfer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least allowed block index is one, which gives the third term and exponent zero on the Lean side. Subtracting one therefore gives the ordinary predecessor for every allowed index.",
+      "clause": "residue-zero",
+      "conclusion": "The equality at indices divisible by three is the first conclusion asserted by the source. The Lean right-hand side is its natural-valued expression.",
+      "definitions": "The first equality concerns the term at three times the block index. Under the positive-index guard, three halves times eight to that index equals twelve times eight to one less than that index.",
+      "dependencies": "The algebraic conversion uses one factor of eight from the positive power of eight. The fixed Trureturing theorem at lines 43 through 46 gives this first conjunct.",
+      "hypotheses": "The two seed values and all recurrence steps are antecedents of this first conjunct. The bound on m permits the predecessor exponent in natural numbers.",
+      "nonvacuity": "The canonical recurrence realizes the antecedents and has third term twelve, agreeing with the least allowed block. The quantified conclusion extends to every positive block.",
+      "quantifiers": "For every positive integer block index, Lean quantifies over natural m with one at most m. The source uses the letter n for the same block index.",
+      "scope_and_credit": "This is the first residue-class equality in Ralf Stephan’s dated OEIS conjecture. Trureturing’s Theorem 1.2 records the later proof of the three equalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first such conclusion is at index four, where the value is twenty-four. Index one is supplied by the initial condition and is outside the positive block range.",
+      "clause": "residue-one",
+      "conclusion": "The original equality for the residue class one is the middle conjunct of the Lean proposition. The implication runs from the sequence hypotheses to this equality.",
+      "definitions": "The index is three times the block index plus one, with value three times eight raised to the block index. Both the coefficient and exponent are preserved.",
+      "dependencies": "This equality is the second conjunct of the fixed theorem. Transfer from the canonical sequence uses agreement at the positive index three times m plus one.",
+      "hypotheses": "The seeds and full reduced-numerator recurrence remain the antecedents. This conjunct also operates under the shared lower bound of one on the block index.",
+      "nonvacuity": "The sequence defined by the recurrence has the required seeds and fourth term twenty-four. This instantiates the hypotheses at the first index in this class.",
+      "quantifiers": "The second equality is under the same universal guard on the positive block index as the first equality in the source and Lean.",
+      "scope_and_credit": "Ralf Stephan stated this second equality in the same OEIS line as the other two. The later Lean proof covers it for the full stated range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first such conclusion is at index five, with value sixteen. Index two is supplied by the second seed and falls outside the source block range.",
+      "clause": "residue-two",
+      "conclusion": "The equation for residue class two is the final conjunct. Its right-hand side has the coefficient two and the same block exponent as the OEIS source.",
+      "definitions": "The index is three times the block index plus two, with value two times eight raised to the block index. Lean retains these same elementary operations.",
+      "dependencies": "The final conjunct of the fixed Trureturing theorem is transported by equality of the sequences at each positive index of this residue class.",
+      "hypotheses": "The assumptions are the two seeds and recurrence at every index from three onward. The same positive lower bound on the block index applies to this conjunct.",
+      "nonvacuity": "The canonical recursive sequence satisfies the antecedents and its fifth term is sixteen. The first such block is already included in the universal conclusion.",
+      "quantifiers": "The third equality shares the universal quantifier over positive block indices. The offset of two shifts the sequence index and the exponent is the block index itself.",
+      "scope_and_credit": "This is the third equality of Stephan’s closed-form conjecture. The preceding generating-function sentence in the same OEIS line is a separate claim with a fifth-coefficient discrepancy.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7a7189139cd79a9347cbb0e2cafc4fc7d51c332820d8a797615ba285cb95a481",
+  "repository": "lean4human/L4H-20261210-221000-9306-StephanHarmonicMeanNumeratorClosedForm",
+  "reviewer_operation": "site-review-dG5VMLxnd9XMYrlXilBTnHypfZ7HLE0kFiVVIrVOY7w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript matches the independent closed-form sentence in the dated OEIS A107928 conjecture line. The source recurrence and both seeds are included, and the conjunction contains all three equalities for every positive block index. The generating-function sentence is an independently assessable assertion earlier in the same line. Its printed fifth coefficient is thirty-two, while the sequence has fifth term sixteen. Ralf Stephan is the proposer of the closed form, Zak Seidov is the sequence contributor, and the fixed Trureturing Theorem 1.2 is later proof evidence for the complete frozen scope.",
+  "source_digest": "58ae3770f4a3c460259df2225368bf6c06aec466cd10a96ccfcc963132ba6df4",
+  "target_id": "proposition"
+}

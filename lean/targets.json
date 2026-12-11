@@ -24,6 +24,30 @@
           "value": "三个公式按下标模三的余数给出第三项起的每一项。结合两个初值，即得到整个数列的显式表示。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence starts at index three and the closed form starts at block one, giving twelve, twenty-four and sixteen. The seed terms have indices one and two. The value at index zero is immaterial.",
+        "correspondence": {
+          "conclusion": "The term at three times the block index is three halves times the corresponding power of eight. The following two terms have coefficients three and two on that same power, respectively.",
+          "correspondence": "Lean shifts the recurrence index by three and expresses the first closed form as twelve times eight to the previous exponent. It retains both other equalities verbatim in mathematical content and conjoins all three under the same bound.",
+          "definitions": "The sequence of natural numbers starts at one. Each later term is the numerator of the rational harmonic mean of the previous two terms after reduction with positive denominator.",
+          "hypotheses": "The first two values are two and three, respectively. The recurrence holds at every index from three onward. The block index is positive.",
+          "reviewer": "site-review-dG5VMLxnd9XMYrlXilBTnHypfZ7HLE0kFiVVIrVOY7w",
+          "scope": "The frozen proposition is the independently stated three-residue closed form. The preceding generating-function formula is a separate assertion and gives a different fifth coefficient from the recurrence.",
+          "source_statement": "OEIS A107928, FORMULA, December 1, 2010, gives one closed-form equality for each of the three index classes modulo three, all for positive block indices."
+        },
+        "dependencies": "The target uses Mathlib rational arithmetic and natural numbers. The prospective proof imports the fixed Trureturing theorem and transfers it to any sequence satisfying the recurrence by equality at positive indices.",
+        "domains": "The sequence values and indices are natural numbers. The quotient is taken over the rationals and its positive integer numerator becomes a natural number.",
+        "evidence": {
+          "audit_sha256": "edcef9f1cfef41defed2e95ed84f4b904856e7f379c4df18e62274ff72a7ebff",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7a7189139cd79a9347cbb0e2cafc4fc7d51c332820d8a797615ba285cb95a481"
+        },
+        "nonvacuity": "The fixed upstream recursive sequence exists and satisfies the seed and recurrence hypotheses. Positivity propagates from the seeds and ensures that division and the numerator conversion preserve the source meaning.",
+        "preparer": "site-publication-8f73206d9b3635c4ccf69d43a51a401834c6487d",
+        "reviewer": "site-review-dG5VMLxnd9XMYrlXilBTnHypfZ7HLE0kFiVVIrVOY7w",
+        "source_sha256": "58ae3770f4a3c460259df2225368bf6c06aec466cd10a96ccfcc963132ba6df4",
+        "target_digest": "82be7dd4ea786ca3905ede15623f845662e52eb0e9475dccb5cd354ab7acb99b"
+      },
       "source": {
         "authors": [
           "Ralf Stephan"
@@ -34,7 +58,7 @@
         "revision": "8f73206d9b3635c4ccf69d43a51a401834c6487d",
         "sha256": "58ae3770f4a3c460259df2225368bf6c06aec466cd10a96ccfcc963132ba6df4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "82be7dd4ea786ca3905ede15623f845662e52eb0e9475dccb5cd354ab7acb99b"
     }
   }
